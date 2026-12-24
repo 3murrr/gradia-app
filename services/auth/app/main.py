@@ -86,7 +86,7 @@ def readyz():
     return {"status": "ready"}
 
 
-@app.post("/api/login")
+@app.post("/api/login-broken")
 def login(body: LoginRequest):
     with pool.connection() as conn:
         row = conn.execute(
