@@ -21,7 +21,7 @@ CACHE_TTL = int(os.getenv("CACHE_TTL", "300"))
 RELEASE_AT = os.getenv("RELEASE_AT", "")  # ISO 8601. Empty = released.
 JWT_SECRET = os.getenv("JWT_SECRET", "dev-secret-change-me")
 
-pool = ConnectionPool(DB_DSN, min_size=1, max_size=10, open=False)
+pool = ConnectionPool(DB_DSN, min_size=1, max_size=5, open=False)
 cache = redis.Redis(
     host=os.getenv("REDIS_HOST", "localhost"),
     port=int(os.getenv("REDIS_PORT", "6379")),
